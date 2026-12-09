@@ -1,0 +1,10 @@
+[
+  {
+    "product_id": "synthetic_demo_A",
+    "text": "演示虚构产品 A。支持普通话会议转写。支持导出 TXT。单场会议最长 15 分钟。"
+  },
+  {
+    "product_id": "synthetic_demo_B",
+    "text": "演示虚构产品 B。支持上传 WAV 文件后转写。支持导出 TXT。暂不提供实时转写。"
+  }
+]

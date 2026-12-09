@@ -1,0 +1,63 @@
+product_id: audio_notes_z
+name: 音频整理助手 Z
+category: 音频转写工具
+fact_version: "2026-12-01"
+facts_text: |
+  音频整理助手 Z 是音频转写工具。
+  支持上传 MP3 和 WAV 文件。
+  单次录音最长 2 小时。
+  可生成自动摘要。
+  支持导出 DOCX 和 TXT 文件。
+  免费版每月最多处理 5 个文件。
+  暂不提供逐字说话人标注。
+original_copy: |
+  音频整理助手 Z 是音频转写工具，支持上传 MP3 和 WAV 文件。
+  单次录音最长 2 小时，可生成自动摘要。
+  支持导出 DOCX 和 TXT 文件，免费版每月最多处理 5 个文件。
+  暂不提供逐字说话人标注。
+public_needs:
+  - 如何批量整理采访录音
+  - 两小时以内的 WAV 文件能否转写并生成摘要
+  - 需要导出 Word 文稿的音频转写工具
+  - 预算有限时每月可以处理多少文件
+  - 可否直接识别采访中每个说话人的逐字内容
+required_fact_ids:
+  - F03
+  - F06
+  - F07
+max_chars: 1000
+facts:
+  - id: F01
+    text: 音频整理助手 Z 是音频转写工具
+    kind: identity
+  - id: F02
+    text: 支持上传 MP3 和 WAV 文件
+    kind: compatibility
+    forbidden_forms:
+      - 支持所有音频格式
+  - id: F03
+    text: 单次录音最长 2 小时
+    kind: limit
+    limitations:
+      - 单次录音不超过 2 小时
+    forbidden_forms:
+      - 支持任意长度录音
+  - id: F04
+    text: 可生成自动摘要
+    kind: capability
+  - id: F05
+    text: 支持导出 DOCX 和 TXT 文件
+    kind: export
+  - id: F06
+    text: 免费版每月最多处理 5 个文件
+    kind: commercial
+    conditions:
+      - 免费版
+    limitations:
+      - 免费版每月最多处理 5 个文件
+  - id: F07
+    text: 暂不提供逐字说话人标注
+    kind: limit
+    limitations:
+      - 暂不提供逐字说话人标注
+

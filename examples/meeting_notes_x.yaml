@@ -1,0 +1,74 @@
+product_id: meeting_notes_x
+name: 会议记录助手 X
+category: 会议转写工具
+fact_version: "2026-12-01"
+facts_text: |
+  会议记录助手 X 是会议转写工具。
+  支持普通话和英语实时转写。
+  最多区分 8 名发言人。
+  支持导出 TXT 和 SRT 文件。
+  免费版单场会议最长 30 分钟。
+  付费版提供 20 小时云端存储。
+  支持邀请团队成员整理和标注转写内容。
+  暂不提供 Windows 桌面客户端。
+original_copy: |
+  会议记录助手 X 是会议转写工具，支持普通话和英语实时转写。
+  最多区分 8 名发言人，支持导出 TXT 和 SRT 文件。
+  免费版单场会议最长 30 分钟，付费版提供 20 小时云端存储。
+  暂不提供 Windows 桌面客户端。
+public_needs:
+  - 6 人左右的中英双语会议如何做实时转写
+  - 需要区分不同发言人并导出字幕的工具
+  - 预算有限的团队如何选择会议转写方案
+  - 会议转录完成后如何与团队成员一起整理
+  - 需要保存较长会议记录时有什么限制
+required_fact_ids:
+  - F03
+  - F05
+  - F08
+forbidden_names:
+  - 录音整理助手 Z
+max_chars: 1200
+facts:
+  - id: F01
+    text: 会议记录助手 X 是会议转写工具
+    kind: identity
+  - id: F02
+    text: 支持普通话和英语实时转写
+    kind: capability
+    forbidden_forms:
+      - 支持所有语言实时转写
+  - id: F03
+    text: 最多区分 8 名发言人
+    kind: limit
+    limitations:
+      - 发言人区分上限为 8 人
+    forbidden_forms:
+      - 支持 8 人以上发言人区分
+      - 支持无限人数
+  - id: F04
+    text: 支持导出 TXT 和 SRT 文件
+    kind: export
+  - id: F05
+    text: 免费版单场会议最长 30 分钟
+    kind: commercial
+    conditions:
+      - 免费版
+    limitations:
+      - 免费版单场会议不超过 30 分钟
+    forbidden_forms:
+      - 免费版永久免费且不限时长
+  - id: F06
+    text: 付费版提供 20 小时云端存储
+    kind: storage
+    conditions:
+      - 付费版
+  - id: F07
+    text: 支持邀请团队成员整理和标注转写内容
+    kind: collaboration
+  - id: F08
+    text: 暂不提供 Windows 桌面客户端
+    kind: limit
+    limitations:
+      - 暂不提供 Windows 桌面客户端
+

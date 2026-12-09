@@ -1,0 +1,36 @@
+# 3个系列 × 3种写作策略 = 9个候选；旧实验配置保留用于历史复现。
+# 请把环境变量设为你的中转站实际开放的模型ID，不把系列名猜作可用模型名。
+llm:
+  provider: openai_compatible
+  model: gpt-6.1-sol
+  base_url: https://api.chatanywhere.tech/v1
+  api_key_env: GEO_LLM_API_KEY
+  max_retries: 1
+  timeout_seconds: 180
+  max_total_calls: 300
+  max_total_tokens: 6000000
+  max_output_tokens: 8192
+  wire_api: responses
+  reasoning_effort: low
+mode: online
+selection_mode: shared_pool
+generators:
+- {name: gpt_writer, family: gpt, model_env: GEO_GPT_MODEL, temperature: 0.7}
+- {name: claude_writer, family: claude, model_env: GEO_CLAUDE_MODEL, temperature: 
+    0.7, wire_api: chat_completions}
+- {name: deepseek_writer, family: deepseek, model_env: GEO_DEEPSEEK_MODEL, 
+    temperature: 0.7, wire_api: chat_completions}
+judges:
+- {name: judge_main, model_env: GEO_JUDGE_MODEL}
+# 可增加第二个不同系列的judge，最终分先按每次回答分别计分再平均。
+# - {name: judge_second, model_env: GEO_JUDGE_SECOND_MODEL}
+strategies: [faq, fit, structured]
+retrieval_k: 12
+recommendation_limit: 5
+repetitions: 2
+repair_attempts: 1
+min_gain: 0.5
+max_theme_drop: 5
+split_seed: 42
+workers: 3
+per_model_concurrency: 2

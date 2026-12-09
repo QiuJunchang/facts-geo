@@ -1,0 +1,88 @@
+competition:
+  llm:
+    provider: openai_compatible
+    model: gpt-6.1-sol
+    base_url: https://api.chatanywhere.tech/v1
+    api_key_env: GEO_LLM_API_KEY
+    max_retries: 1
+    timeout_seconds: 120
+    max_total_calls: 96
+    max_total_tokens: 2400000
+    max_output_tokens: 8192
+    wire_api: responses
+    reasoning_effort: low
+  mode: online
+  selection_mode: isolated
+  generators:
+  - name: gpt_writer
+    family: gpt
+    model: gpt-6.1-sol
+    wire_api: responses
+    reasoning_effort: low
+    max_output_tokens: 8192
+  - name: claude_writer
+    family: claude
+    model: claude-sonnet-4-6
+    max_output_tokens: 8192
+    wire_api: chat_completions
+  - name: deepseek_writer
+    family: deepseek
+    model: deepseek-v4.1-flash
+    max_output_tokens: 12288
+    wire_api: chat_completions
+  judges:
+  - name: cross_family_judge
+    model: gpt-6.1-sol
+    wire_api: responses
+    reasoning_effort: low
+    max_output_tokens: 8192
+  - name: fixed_judge
+    model: claude-sonnet-4-6
+    max_output_tokens: 8192
+    wire_api: chat_completions
+  strategies:
+  - faq
+  - fit
+  - structured
+  editorial:
+    enabled: false
+    synthesis: false
+    synthesis_sources: 3
+    synthesis_generator: ''
+  workers: 3
+  per_model_concurrency: 2
+  research:
+    enabled: true
+    shortlist_size: 3
+    refinement_rounds: 0
+    refinements_per_round: 2
+    novelty_distance: 0.08
+    selection_metric: formal_exposure
+  retrieval_k: 12
+  recommendation_limit: 5
+  repetitions: 1
+  ranking_retries: 1
+  repair_attempts: 1
+  split_seed: 42
+crowded:
+  sizes:
+  - 50
+  - 100
+  - 200
+  seeds:
+  - 17
+  - 43
+  methods:
+  - bm25
+  - tfidf
+  - rrf
+  ks:
+  - 10
+  - 20
+  - 40
+  ranking_size: 200
+  ranking_k: 10
+  ranking_method: rrf
+opt_rank_queries: 3
+val_rank_queries: 3
+reverse_final: true

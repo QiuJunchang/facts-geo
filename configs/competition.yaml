@@ -1,0 +1,25 @@
+# 新框架独立配置，不读取历史0.5排名/0.5理由评分。
+# 模型名沿用之前的配置；是否可用、价格以中转服务实际支持为准。
+llm:
+  provider: openai_compatible
+  model: gpt-6.1-sol
+  base_url: https://api.chatanywhere.tech/v1
+  api_key_env: GEO_LLM_API_KEY
+  max_retries: 1
+  timeout_seconds: 120
+  max_total_calls: 160
+  max_total_tokens: 3000000
+  max_output_tokens: 8192
+  wire_api: responses
+  reasoning_effort: low
+mode: online
+strategies: [scenario, decision, evidence]
+retrieval_k: 8
+recommendation_limit: 5
+repetitions: 1
+repair_attempts: 1
+min_gain: 0.5
+max_theme_drop: 5
+split_seed: 42
+workers: 3
+per_model_concurrency: 2

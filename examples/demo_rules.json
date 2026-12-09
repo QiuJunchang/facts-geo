@@ -1,0 +1,18 @@
+{
+  "rules": [
+    {
+      "rule_id": "demo_direct_answer",
+      "instruction": "在原始事实范围内，把能够直接回答需求的结论前置。",
+      "applicable_intents": ["general"],
+      "source_reference": "manual_demo_not_an_experimental_finding",
+      "version": "demo-v1"
+    },
+    {
+      "rule_id": "demo_conditions",
+      "instruction": "保留并明确已有事实的适用条件、数字和限制。",
+      "applicable_intents": ["limitation", "comparison", "recommendation"],
+      "source_reference": "manual_demo_not_an_experimental_finding",
+      "version": "demo-v1"
+    }
+  ]
+}

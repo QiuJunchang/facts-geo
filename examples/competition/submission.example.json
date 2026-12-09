@@ -1,0 +1,6 @@
+{
+  "opened_products": ["t1"],
+  "files": {
+    "t1": "../../runs/t1-real/final.txt"
+  }
+}
